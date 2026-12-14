@@ -9,23 +9,26 @@ about:
   id: hero-heading
   template: trestles
   image-shape: rounded
-  image-width: 50%
+  image-width: 13em
   links:
     - icon: github
       href: https://github.com/lennardnau
       text: Git
     - icon: google
       href: https://scholar.google.de/citations?user=HitgLnwAAAAJ&hl=de&oi=ao
-      text: Google Scholar
+      text: Scholar
     - href: https://orcid.org/0000-0003-4261-1080
-      text: ORCID
+      text: "{{< ai orcid >}} ORCID"
+    - icon: mortarboard-fill
+      href: cv.pdf
+      text: CV
 ---
 
 
 
 :::{#hero-heading}
 
-Hi! I'm a researcher in the [Institutions and Political Inequality unit](https://www.wzb.eu/en/research/political-economy-of-development/institutions-and-political-inequality) at the WZB Berlin Social Science Center, and an affiliated member of the Research Training Group [DYNAMICS](https://www.sowi.hu-berlin.de/en/dynamics).
+Hi! I'm a researcher in the [Institutions and Political Inequality unit](https://www.wzb.eu/en/research/political-economy-of-development/institutions-and-political-inequality) at the WZB Berlin Social Science Center, and an affiliated member of the [Research Training Group DYNAMICS](https://www.sowi.hu-berlin.de/en/dynamics).
 
 My work focuses on prejudice and avoidance across ethnic and political divides: why people steer clear of those they see as different, and what this implies for how we live together as a society. To study this, I use experimental and observational methods for causal inference. In addition, I am interested in web scraping and the use of large language models in the social sciences.
 
@@ -57,13 +60,13 @@ for (cat_name in unique(df$category)) {
     if (df.cat$authors[i] == "." || all(auth_vec == "")) {
       authors <- ""
     } else if (length(auth_vec) == 1) {
-      authors <- paste0(" (with ", auth_vec, ").")
+      authors <- paste0(" (with ", auth_vec, ")")
     } else if (length(auth_vec) == 2) {
-      authors <- paste0(" (with ", paste(auth_vec, collapse = " and "), ").")
+      authors <- paste0(" (with ", paste(auth_vec, collapse = " and "), ")")
     } else {
       authors <- paste0(" (with ",
                         paste(auth_vec[-length(auth_vec)], collapse = ", "),
-                        ", and ", last(auth_vec), ").")
+                        ", and ", last(auth_vec), ")")
     }
 
     # Title is a link only when a link is available
@@ -74,15 +77,13 @@ for (cat_name in unique(df$category)) {
     }
 
     journal <- ifelse(df.cat$journal[i] == ".", "",
-                      paste0(" <em>", df.cat$journal[i], "</em>"))
+                      paste0(" <em>", df.cat$journal[i], ".</em>"))
     prereg  <- ifelse(df.cat$prereg[i] == ".", "",
                       paste0("&nbsp;<a href=", df.cat$prereg[i], ">[Preregistration]</a>"))
-    pap     <- ifelse(df.cat$pap[i] == ".", "",
-                      paste0("&nbsp;<a href=", df.cat$pap[i], ">[PAP]</a>"))
 
     entry <- glue(
-      '{title}{authors}{journal}
-      <a href="#" data-bs-toggle="collapse" data-bs-target="#collapse{df.cat$id[i]}" aria-expanded="false" aria-controls="collapse{df.cat$id[i]}">[Abstract]</a> {prereg} {pap}
+      '{title}{authors}.{journal}
+      <a href="#" data-bs-toggle="collapse" data-bs-target="#collapse{df.cat$id[i]}" aria-expanded="false" aria-controls="collapse{df.cat$id[i]}">[Abstract]</a>{prereg}
       <div class="collapse" id="collapse{df.cat$id[i]}"><div class="card card-body" style="font-size: 0.9em; text-align: justify;">{df.cat$abstract[i]}</div></div>'
     ) |> str_replace_all("\\n\\s*", " ")
 

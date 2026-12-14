@@ -19,3 +19,27 @@ a:hover {
 a:visited {
   color: #7b5eb2 !important;
 }
+
+/* keep the buttons in a single row, never wrapping */
+.about-entity .about-links {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+/* prevent buttons from shrinking or growing */
+.about-entity .about-links .about-link {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 13px !important;   /* fixed size, so it no longer grows */
+  padding: 0.25rem 0.5rem;
+}
+
+/* stop phone browsers from enlarging text */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}

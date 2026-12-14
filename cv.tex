@@ -1,0 +1,264 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+\usepackage{xcolor}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\renewcommand{\maketitle}{}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\definecolor{MidnightBlue}{HTML}{23364D}
+\usepackage[lining]{ebgaramond}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\newcommand{\cvsection}[1]{\vspace{14pt}{\large\scshape #1}\par\vspace{2pt}\hrule height 0.4pt\vspace{7pt}}
+\newcommand{\cventry}[2]{\noindent\begin{tabularx}{\textwidth}{@{}p{0.62in}X@{}}\textsc{#1} & #2\end{tabularx}\par\vspace{5pt}}
+\newcommand{\cvitem}[1]{\noindent\hangindent=1.5em\hangafter=1 #1\par\vspace{5pt}}
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Lennard Naumann --- Curriculum Vitae},
+  pdfauthor={Lennard Naumann},
+  colorlinks=true,
+  linkcolor={MidnightBlue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={MidnightBlue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Lennard Naumann --- Curriculum Vitae}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{PhD Researcher\\
+WZB Berlin Social Science Center\\
+DYNAMICS Research Training Group\\
+\href{mailto:lennard.naumann@wzb.eu}{\nolinkurl{lennard.naumann@wzb.eu}}}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+
+\begin{center}
+{\LARGE\scshape Lennard Naumann}\\[5pt]
+Institutions and Political Inequality, WZB Berlin Social Science Center\\
+\href{mailto:lennard.naumann@wzb.eu}{lennard.naumann@wzb.eu} \\
+\href{https://lennardnau.github.io}{lennardnau.github.io}
+\end{center}
+
+\cvsection{Academic Positions}
+\cventry{2023--}{\textbf{Research Fellow} \newline Institutions and Political Inequality \newline WZB Berlin Social Science Center}
+
+\cvsection{Education}
+\cventry{2023--}{\textbf{Ph.D., Political Science} \newline Humboldt University of Berlin \newline Dissertation title: \emph{Outgroup avoidance and intergroup relations} \newline Advisors: Macartan Humphreys, Anita Gohdes, Alexandra Scacco}
+\cventry{2023}{\textbf{M. Sc., Statistics} \newline Joint degree of Humboldt University of Berlin, Free University of Berlin, Technical University of Berlin, and Charité Berlin}
+\cventry{2019}{\textbf{B. A., Political Science (50\%) and Economics (50\%)} \newline Heidelberg University}
+
+\cvsection{Publications}
+\cventry{}{\href{https://academic.oup.com/ej/advance-article/doi/10.1093/ej/ueag098/8812721}{\textbf{Intergroup Contact, Empathy Education, and Refugee-Native Integration in Lebanon}} (with Salma Mousa, Alex Scacco). \emph{The Economic Journal (forthc.)}.}
+
+\cventry{}{\href{https://journals.sagepub.com/doi/full/10.1177/07388942221092126}{\textbf{Power Law Distributions in Intrastate Conflict Intensity Dynamics}} (with Christoph Trinn). \emph{Conflict Management and Peace Science 40(4), 2023}.}
+
+\cventry{}{\href{https://www.nature.com/articles/s41560-022-01095-6}{\textbf{Attributing Agnostically Detected Large Reductions in Road CO2 Emissions to Policy Mixes}} (with Nicolas Koch, Felix Pretis, Nolan Ritter, Moritz Schwarz). \emph{Nature Energy 7, 2022}.}
+
+\cvsection{Work in Progress}
+\cventry{}{\href{https://doi.org/10.31235/osf.io/bc9ye}{\textbf{AI chatbot conversations reduce behavioral avoidance of political opponents without changing feelings toward them}}. \emph{Under review}.}
+
+\cventry{}{\textbf{Outgroup Avoidance in Online Dating: Evidence from a Field Experiment}.}
+
+\cventry{}{\textbf{Political Connections: Measuring Political and Business Elite Networks} (with Lisa Garbe, Yuequan Guo, Macartan Humphreys).}
+
+\cventry{}{\textbf{“Native Flight” in Urban School Districts? Evidence from Primary School Registration Data in Berlin} (with Bernd Beber, Moritz Matzner, Macartan Humphreys).}
+
+\cvsection{Policy and Outreach}
+\cventry{}{\href{https://www.wzb.eu/en/article/imbalance-of-power}{\textbf{Towards Genuine Collaboration in International Research}} (with Nora Chirikure). \emph{WZB Mitteilungen 184, 2024}.}
+
+\cvsection{Grants and Fellowships}
+\cventry{2026}{WZB World Merit Fellowship for a research stay at the London School
+of Economics and Political Science, Department of Government (10,689 €).}
+\cventry{2025}{APSA Experimental Section Early Career Fellowship (500 US\$).}
+\cventry{2017}{German Academic Exchange Service (DAAD) Full Scholarship for an
+exchange semester at the Pontificia Universidad Javeriana, Bogotá
+(awarded: 17,425 €; accepted: 9,625 €).}
+
+\cvsection{Conference Presentations}
+\cventry{2026}{European Political Science Society (EPSS), Association for Psychological Science (APS), Berlin Brandenburg Political Behavior Workshop, DVPW Section Methods of Political Science}
+\cventry{2025}{European Political Science Association (EPSA), American Political Science Association (APSA)}
+
+\cvsection{Teaching Experience}
+
+\cventry{2026}{Teaching Assistant: \emph{Design and Analysis of Experiments} (Humboldt University of Berlin, instructor: Macartan Humphreys)}
+
+\cvsection{Professional Service}
+\cventry{2024--}{Member of the WZB Academic Council}
+\cventry{2025}{Member of the appointment committee for the WZB Director for the Study of Democracy}
+\cventry{2024}{Member of the selection committee for WZB Flexible Funding for Career Development}
+
+\cvsection{Skills}
+\cvitem{\textit{Software:} R, Stata, Python, LaTeX, Quarto, Git}
+\cvitem{\textit{Languages:} German (native); English (professional working proficiency); Spanish (professional working proficiency); French (reading proficiency)}
+
+\vfill
+\begin{center}\small Last updated: \today\end{center}
+
+
+
+
+\end{document}

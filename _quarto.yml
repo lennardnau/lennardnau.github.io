@@ -3,6 +3,7 @@ project:
   resources: 
     - "google104c65d255c80fff.html"
     - slides.html
+    - cv.pdf
   output-dir: docs
 
 title: Lennard Naumann
@@ -27,6 +28,7 @@ format:
   html:
     theme: cosmo
     css: custom_theming.css
+    fontsize: 0.95em
     footnotes-hover: true
     code-copy: true
     code-link: true

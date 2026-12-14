@@ -1,0 +1,153 @@
+---
+title: "Lennard Naumann — Curriculum Vitae"
+format:
+  pdf:
+    pdf-engine: pdflatex
+    keep-tex: true
+    geometry: margin=0.78in
+    colorlinks: true
+    linkcolor: MidnightBlue
+    urlcolor: MidnightBlue
+    include-in-header:
+      text: |
+        \renewcommand{\maketitle}{}
+        \usepackage[T1]{fontenc}
+        \usepackage{mathpazo}
+        \usepackage{microtype}
+        \usepackage{fancyhdr}
+        \usepackage{tabularx}
+        \usepackage{xcolor}
+        \usepackage{hyperref}
+        \definecolor{MidnightBlue}{HTML}{23364D}
+        \usepackage[lining]{ebgaramond}
+        \pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\small\thepage}
+        \renewcommand{\headrulewidth}{0pt}
+        \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+        \newcommand{\cvsection}[1]{\vspace{14pt}{\large\scshape #1}\par\vspace{2pt}\hrule height 0.4pt\vspace{7pt}}
+        \newcommand{\cventry}[2]{\noindent\begin{tabularx}{\textwidth}{@{}p{0.62in}X@{}}\textsc{#1} & #2\end{tabularx}\par\vspace{5pt}}
+        \newcommand{\cvitem}[1]{\noindent\hangindent=1.5em\hangafter=1 #1\par\vspace{5pt}}
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+\begin{center}
+{\LARGE\scshape Lennard Naumann}\\[5pt]
+Institutions and Political Inequality, WZB Berlin Social Science Center\\
+\href{mailto:lennard.naumann@wzb.eu}{lennard.naumann@wzb.eu} \\
+\href{https://lennardnau.github.io}{lennardnau.github.io}
+\end{center}
+
+
+
+\cvsection{Academic Positions}
+\cventry{2023--}{\textbf{Research Fellow} \newline Institutions and Political Inequality \newline WZB Berlin Social Science Center}
+
+
+
+\cvsection{Education}
+\cventry{2023--}{\textbf{Ph.D., Political Science} \newline Humboldt University of Berlin \newline Dissertation title: \emph{Outgroup avoidance and intergroup relations} \newline Advisors: Macartan Humphreys, Anita Gohdes, Alexandra Scacco}
+\cventry{2023}{\textbf{M. Sc., Statistics} \newline Joint degree of Humboldt University of Berlin, Free University of Berlin, Technical University of Berlin, and Charité Berlin}
+\cventry{2019}{\textbf{B. A., Political Science (50\%) and Economics (50\%)} \newline Heidelberg University}
+
+
+
+```{r}
+#| label: dynamic-project-sections
+#| results: asis
+#| echo: false
+library(readxl)
+library(dplyr)
+# Import only the fields used in the CV; abstract and prereg are intentionally skipped.
+projects <- read_excel(
+  "projects.xlsx",
+  col_types = c("text", "text", "text", "text", "skip", "text", "skip")
+) |> select(category, title, authors, journal, link)
+required <- c("category", "title", "authors", "journal", "link")
+if (!all(required %in% names(projects))) stop("projects.xlsx missing required CV columns")
+categories <- c("Publications", "Work in Progress", "Policy and Outreach")
+if (any(!projects$category %in% categories)) stop("category must match the three documented values")
+missing_field <- function(x) {
+  x <- trimws(as.character(x))
+  is.na(x) | !nzchar(x) | x == "."
+}
+te <- function(x) {
+  x <- as.character(x)
+  if (length(x) == 0 || is.na(x)) return("")
+  chars <- strsplit(x, "", fixed = TRUE)[[1]]
+  replacements <- c("\\\\"="\\\\textbackslash{}", "{"="\\\\{", "}"="\\\\}",
+                    "$"="\\\\$", "&"="\\\\&", "#"="\\\\#", "%"="\\\\%",
+                    "_"="\\\\_", "~"="\\\\textasciitilde{}", "^"="\\\\textasciicircum{}")
+  paste0(vapply(chars, function(ch) if (ch %in% names(replacements)) replacements[[ch]] else ch, ""), collapse = "")
+}
+for (catname in categories) {
+  d <- projects |> filter(category == catname)
+  if (nrow(d) == 0) next                      # skip empty sections
+  cat("\\cvsection{", te(catname), "}\n", sep = "")
+  for (i in seq_len(nrow(d))) {
+    x <- d[i, ]
+
+    # 1. Title (bold), hyperlinked if a link exists
+    title <- paste0("\\textbf{", te(trimws(x$title)), "}")
+    if (!missing_field(x$link)) {
+      title <- paste0("\\href{", trimws(as.character(x$link)), "}{", title, "}")
+    }
+
+    # 2. Co-authors in brackets: (with A and B)
+    if (!missing_field(x$authors)) {
+      title <- paste0(title, " (with ", te(trimws(x$authors)), ")")
+    }
+
+    # Don't add a period after titles ending in ? or !
+    end_punct <- if (grepl("[?!]$", trimws(x$title)) && missing_field(x$authors)) "" else "."
+    body <- paste0(title, end_punct)
+
+    # 3. Journal in italics
+    if (!missing_field(x$journal)) {
+      body <- paste0(body, " \\emph{", te(trimws(x$journal)), "}.")
+    }
+
+    cat("\\cventry{}{", body, "}\n\n", sep = "")
+  }
+}
+```
+
+
+
+\cvsection{Grants and Fellowships}
+\cventry{2026}{WZB World Merit Fellowship for a research stay at the London School
+of Economics and Political Science, Department of Government (10,689 €).}
+\cventry{2025}{APSA Experimental Section Early Career Fellowship (500 US\$).}
+\cventry{2017}{German Academic Exchange Service (DAAD) Full Scholarship for an
+exchange semester at the Pontificia Universidad Javeriana, Bogotá
+(awarded: 17,425 €; accepted: 9,625 €).}
+
+
+
+\cvsection{Conference Presentations}
+\cventry{2026}{European Political Science Society (EPSS), Association for Psychological Science (APS), Berlin Brandenburg Political Behavior Workshop, DVPW Section Methods of Political Science}
+\cventry{2025}{European Political Science Association (EPSA), American Political Science Association (APSA)}
+
+
+
+\cvsection{Teaching Experience}
+
+\cventry{2026}{Teaching Assistant: \emph{Design and Analysis of Experiments} (Humboldt University of Berlin, instructor: Macartan Humphreys)}
+
+
+
+\cvsection{Professional Service}
+\cventry{2024--}{Member of the WZB Academic Council}
+\cventry{2025}{Member of the appointment committee for the WZB Director for the Study of Democracy}
+\cventry{2024}{Member of the selection committee for WZB Flexible Funding for Career Development}
+
+
+
+\cvsection{Skills}
+\cvitem{\textit{Software:} R, Stata, Python, LaTeX, Quarto, Git}
+\cvitem{\textit{Languages:} German (native); English (professional working proficiency); Spanish (professional working proficiency); French (reading proficiency)}
+
+
+\vfill
+\begin{center}\small Last updated: \today\end{center}
