@@ -126,7 +126,7 @@ exchange semester at the Pontificia Universidad Javeriana, Bogotá
 
 
 \cvsection{Conference Presentations}
-\cventry{2026}{European Political Science Society (EPSS), Association for Psychological Science (APS), Berlin Brandenburg Political Behavior Workshop, DVPW Section Methods of Political Science}
+\cventry{2026}{DVPW Section Methods of Political Science, Berlin Brandenburg Political Behavior Workshop, Association for Psychological Science (APS), European Political Science Society (EPSS)}
 \cventry{2025}{European Political Science Association (EPSA), American Political Science Association (APSA)}
 
 
